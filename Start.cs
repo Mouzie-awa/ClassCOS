@@ -14,5 +14,6 @@ namespace ClassCOS
         {
             InitializeComponent();
         }
+
     }
 }

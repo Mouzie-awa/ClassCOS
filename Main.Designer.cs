@@ -63,6 +63,7 @@
             Setting.TabIndex = 2;
             Setting.Text = "设置";
             Setting.UseVisualStyleBackColor = true;
+            Setting.Click += Setting_Click;
             // 
             // Main
             // 

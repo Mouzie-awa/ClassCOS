@@ -12,5 +12,11 @@ namespace ClassCOS
             Start ShowStart = new Start();
             ShowStart.ShowDialog();
         }
+
+        private void Setting_Click(object sender, EventArgs e)
+        {
+            Setting ShowSetting = new Setting();
+            ShowSetting.ShowDialog();
+        }
     }
 }
