@@ -30,8 +30,8 @@
         {
             Template = new DataGridView();
             Size = new Button();
-            Able = new Button();
-            Unable = new Button();
+            Seat = new Button();
+            Aisle = new Button();
             Platform = new Button();
             Door = new Button();
             Window = new Button();
@@ -59,25 +59,25 @@
             Size.UseVisualStyleBackColor = true;
             Size.Click += Size_Click;
             // 
-            // Able
+            // Seat
             // 
-            Able.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            Able.Location = new Point(773, 58);
-            Able.Name = "Able";
-            Able.Size = new Size(120, 31);
-            Able.TabIndex = 2;
-            Able.Text = "设置为可选座位";
-            Able.UseVisualStyleBackColor = true;
+            Seat.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
+            Seat.Location = new Point(773, 58);
+            Seat.Name = "Seat";
+            Seat.Size = new Size(120, 31);
+            Seat.TabIndex = 2;
+            Seat.Text = "设置为座位";
+            Seat.UseVisualStyleBackColor = true;
             // 
-            // Unable
+            // Aisle
             // 
-            Unable.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            Unable.Location = new Point(773, 104);
-            Unable.Name = "Unable";
-            Unable.Size = new Size(120, 31);
-            Unable.TabIndex = 3;
-            Unable.Text = "设置为不可选座位";
-            Unable.UseVisualStyleBackColor = true;
+            Aisle.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
+            Aisle.Location = new Point(773, 104);
+            Aisle.Name = "Aisle";
+            Aisle.Size = new Size(120, 31);
+            Aisle.TabIndex = 3;
+            Aisle.Text = "设置为过道";
+            Aisle.UseVisualStyleBackColor = true;
             // 
             // Platform
             // 
@@ -117,8 +117,8 @@
             Controls.Add(Window);
             Controls.Add(Door);
             Controls.Add(Platform);
-            Controls.Add(Unable);
-            Controls.Add(Able);
+            Controls.Add(Aisle);
+            Controls.Add(Seat);
             Controls.Add(Size);
             Controls.Add(Template);
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -134,8 +134,8 @@
 
         private DataGridView Template;
         private Button Size;
-        private Button Able;
-        private Button Unable;
+        private Button Seat;
+        private Button Aisle;
         private Button Platform;
         private Button Door;
         private Button Window;
