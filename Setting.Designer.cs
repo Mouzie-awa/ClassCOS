@@ -57,6 +57,7 @@
             Size.TabIndex = 1;
             Size.Text = "设置教室大小";
             Size.UseVisualStyleBackColor = true;
+            Size.Click += Size_Click;
             // 
             // Able
             // 

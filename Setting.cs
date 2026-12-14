@@ -14,5 +14,11 @@ namespace ClassCOS
         {
             InitializeComponent();
         }
+
+        private void Size_Click(object sender, EventArgs e)
+        {
+            SetClassSize cin = new SetClassSize();
+            cin.ShowDialog();
+        }
     }
 }
