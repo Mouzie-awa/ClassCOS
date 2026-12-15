@@ -46,6 +46,7 @@
             Confirm.TabIndex = 0;
             Confirm.Text = "确定";
             Confirm.UseVisualStyleBackColor = true;
+            Confirm.Click += Confirm_Click;
             // 
             // Cancel
             // 
@@ -55,6 +56,7 @@
             Cancel.TabIndex = 1;
             Cancel.Text = "取消";
             Cancel.UseVisualStyleBackColor = true;
+            Cancel.Click += Cancel_Click;
             // 
             // ClassSizeX
             // 
@@ -80,7 +82,7 @@
             Text1.Name = "Text1";
             Text1.Size = new Size(345, 20);
             Text1.TabIndex = 4;
-            Text1.Text = "请输入教室的行数（包括过道、讲台等标识物）";
+            Text1.Text = "请输入教室的列数（包括过道、讲台等标识物）";
             // 
             // Text2
             // 
@@ -90,7 +92,7 @@
             Text2.Name = "Text2";
             Text2.Size = new Size(345, 20);
             Text2.TabIndex = 5;
-            Text2.Text = "请输入教室的列数（包括过道、讲台等标识物）";
+            Text2.Text = "请输入教室的行数（包括过道、讲台等标识物）";
             // 
             // SetClassSize
             // 
@@ -108,6 +110,7 @@
             Name = "SetClassSize";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "设置班级大小";
+            Load += SetClassSize_Load;
             ((System.ComponentModel.ISupportInitialize)ClassSizeX).EndInit();
             ((System.ComponentModel.ISupportInitialize)ClassSizeY).EndInit();
             ResumeLayout(false);

@@ -12,14 +12,7 @@ namespace ClassCOS
         public static int ClassSizeX = 0;
         public static int ClassSizeY = 0;
 
-        public class Seat
-        {
-            public int X=0;
-            public int Y=0;
-            public string State="";
-        }
-
-        public static void WriteData(List <Seat>In,string FileName)
+        public static void WriteData(List <string>In,string FileName)
         {
             //定义json变量
             var json = new JsonObject();
@@ -31,10 +24,7 @@ namespace ClassCOS
                     for (int j = 0; j < ClassSizeY; j++)
                     {
                         //初始化单元名
-                        json[num.ToString()] = new JsonObject();
-                        json[num.ToString()]["X"] = In[num].X;
-                        json[num.ToString()]["Y"] = In[num].Y;
-                        json[num.ToString()]["State"] = In[num].State;
+                        json[num.ToString()] = In[num];
                         num++;
                     }
                 }
@@ -56,7 +46,7 @@ namespace ClassCOS
             };
             File.WriteAllText(path, json.ToJsonString(options));
         }
-        public static void ReadData(List <Seat>In,string FileName)
+        public static void ReadData(List <string>In,string FileName)
         {
             //清除List
             In.Clear();
@@ -76,11 +66,7 @@ namespace ClassCOS
                 {
                     for (int j = 0; j < ClassSizeY; j++)
                     {
-                        In.Add(new Seat {
-                            X = GetFile_J[num.ToString()]["X"].GetValue<int>(),
-                            Y = GetFile_J[num.ToString()]["Y"].GetValue<int>(),
-                            State = GetFile_J[num.ToString()]["State"].GetValue<string>() 
-                        });
+                        In.Add( GetFile_J[num.ToString()].GetValue<string>());
                         num++;
                     }
                 }

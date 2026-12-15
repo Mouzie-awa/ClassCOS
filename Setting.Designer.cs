@@ -42,12 +42,20 @@
             // 
             Template.AllowUserToAddRows = false;
             Template.AllowUserToDeleteRows = false;
+            Template.AllowUserToResizeColumns = false;
+            Template.AllowUserToResizeRows = false;
             Template.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             Template.Location = new Point(12, 12);
+            Template.MultiSelect = false;
             Template.Name = "Template";
             Template.ReadOnly = true;
+            Template.ShowCellErrors = false;
+            Template.ShowCellToolTips = false;
+            Template.ShowEditingIcon = false;
+            Template.ShowRowErrors = false;
             Template.Size = new Size(750, 464);
             Template.TabIndex = 0;
+            Template.RowPostPaint += Template_RowPostPaint;
             // 
             // Size
             // 
@@ -126,6 +134,7 @@
             Name = "Setting";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "设置";
+            Load += Setting_Load;
             ((System.ComponentModel.ISupportInitialize)Template).EndInit();
             ResumeLayout(false);
         }

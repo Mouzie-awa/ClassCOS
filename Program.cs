@@ -23,7 +23,6 @@ namespace ClassCOS
             //初始化文件路径
             string dir = Path.Combine(Application.StartupPath, "config");
             string TemplatePath = Path.Combine(dir, "Template.json");
-            string DataPath = Path.Combine(dir, "Data.json");
             string SettingPath = Path.Combine(dir, "Setting.json");
 
             //初始化文件夹
@@ -45,28 +44,17 @@ namespace ClassCOS
             if (!File.Exists(TemplatePath))
             {
                 //创建模板列表
-                List<Global.Seat> seatList = new List<Global.Seat>();
+                List<string> seatList = new List<string>();
                 //初始化模板列表
-                for (int i = 0; i < Global.ClassSizeX; i++)
+                for (int i = 0; i < Global.ClassSizeY; i++)
                 {
-                    for (int j = 0; j < Global.ClassSizeY; j++)
+                    for (int j = 0; j < Global.ClassSizeX; j++)
                     {
-                        seatList.Add(new Global.Seat { X = i, Y = j, State = "Aisle" });
+                        seatList.Add("Aisle");
                     }
                 }
                 //存入数据
                 Global.WriteData(seatList, "Template.json");
-            }
-
-            //初始化数据文件
-            if ((!File.Exists(DataPath)))
-            {
-                //创建数据列表
-                List<Global.Seat> seatList = new List<Global.Seat>();
-                //读取模板数据
-                Global.ReadData(seatList, "Template.json");
-                //存入数据
-                Global.WriteData(seatList, "Data.json");
             }
         }
     }
