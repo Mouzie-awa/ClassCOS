@@ -33,8 +33,9 @@
             Seat = new Button();
             Aisle = new Button();
             Platform = new Button();
-            Door = new Button();
+            FrontDoor = new Button();
             Window = new Button();
+            BackDoor = new Button();
             ((System.ComponentModel.ISupportInitialize)Template).BeginInit();
             SuspendLayout();
             // 
@@ -76,6 +77,7 @@
             Seat.TabIndex = 2;
             Seat.Text = "设置为座位";
             Seat.UseVisualStyleBackColor = true;
+            Seat.Click += Seat_Click;
             // 
             // Aisle
             // 
@@ -86,6 +88,7 @@
             Aisle.TabIndex = 3;
             Aisle.Text = "设置为过道";
             Aisle.UseVisualStyleBackColor = true;
+            Aisle.Click += Aisle_Click;
             // 
             // Platform
             // 
@@ -96,34 +99,49 @@
             Platform.TabIndex = 4;
             Platform.Text = "设置为讲台";
             Platform.UseVisualStyleBackColor = true;
+            Platform.Click += Platform_Click;
             // 
-            // Door
+            // FrontDoor
             // 
-            Door.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            Door.Location = new Point(773, 196);
-            Door.Name = "Door";
-            Door.Size = new Size(120, 31);
-            Door.TabIndex = 5;
-            Door.Text = "设置为门";
-            Door.UseVisualStyleBackColor = true;
+            FrontDoor.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
+            FrontDoor.Location = new Point(773, 196);
+            FrontDoor.Name = "FrontDoor";
+            FrontDoor.Size = new Size(120, 31);
+            FrontDoor.TabIndex = 5;
+            FrontDoor.Text = "设置为前门";
+            FrontDoor.UseVisualStyleBackColor = true;
+            FrontDoor.Click += FrontDoor_Click;
             // 
             // Window
             // 
             Window.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            Window.Location = new Point(773, 242);
+            Window.Location = new Point(773, 286);
             Window.Name = "Window";
             Window.Size = new Size(120, 31);
             Window.TabIndex = 6;
-            Window.Text = "设置为窗";
+            Window.Text = "设置为窗户";
             Window.UseVisualStyleBackColor = true;
+            Window.Click += Window_Click;
+            // 
+            // BackDoor
+            // 
+            BackDoor.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
+            BackDoor.Location = new Point(773, 242);
+            BackDoor.Name = "BackDoor";
+            BackDoor.Size = new Size(120, 31);
+            BackDoor.TabIndex = 7;
+            BackDoor.Text = "设置为后门";
+            BackDoor.UseVisualStyleBackColor = true;
+            BackDoor.Click += BackDoor_Click;
             // 
             // Setting
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(903, 488);
+            Controls.Add(BackDoor);
             Controls.Add(Window);
-            Controls.Add(Door);
+            Controls.Add(FrontDoor);
             Controls.Add(Platform);
             Controls.Add(Aisle);
             Controls.Add(Seat);
@@ -146,7 +164,8 @@
         private Button Seat;
         private Button Aisle;
         private Button Platform;
-        private Button Door;
+        private Button FrontDoor;
         private Button Window;
+        private Button BackDoor;
     }
 }

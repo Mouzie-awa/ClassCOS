@@ -63,7 +63,9 @@ namespace ClassCOS
 
         private void InitializeFile()
         {
-            
+            //读取文件
+            List<String> Seat = new List<String>();
+            Global.ReadData(Seat, "Template.json");
             //删除原有的行和列
             Template.Rows.Clear();
             Template.Columns.Clear();
@@ -85,8 +87,33 @@ namespace ClassCOS
             {
                 for (int j = 0; j < Global.ClassSizeX; j++)
                 {
-                    int num=Global.ClassSizeX * i + j;
-
+                    int num = Global.ClassSizeX * i + j;
+                    DataGridViewCell cell = Template.Rows[i].Cells[j];
+                    cell.Value = Seat[num];
+                    switch (Seat[num])
+                    {
+                        case "Seat":
+                            cell.Style.BackColor = Hex("#C6E0B4");
+                            cell.Value = "可选";
+                            break;
+                        case "Platform":
+                            cell.Style.BackColor = Hex("#BDD7EE");
+                            cell.Value = "讲台";
+                            break;
+                        case "FrontDoor":
+                            cell.Style.BackColor = Hex("#BDD7EE");
+                            cell.Value = "前门";
+                            break;
+                        case "BackDoor":
+                            cell.Style.BackColor = Hex("#BDD7EE");
+                            cell.Value = "后门";
+                            break;
+                        case "Window":
+                            cell.Style.BackColor = Hex("#BDD7EE");
+                            cell.Value = "窗户";
+                            break;
+                    }
+                    //cell.Style.BackColor = Hex("#FFFFFF");
                 }
             }
 
@@ -102,5 +129,45 @@ namespace ClassCOS
             }
         }
 
+        private void Seat_Click(object sender, EventArgs e)
+        {
+            int row;
+            int col;
+            if (Template.SelectedCells.Count > 0)
+            {
+                ////////////////////////////////////////////读取文件
+                var cell = Template.SelectedCells[0];
+                row = cell.RowIndex;
+                col = cell.ColumnIndex;
+                int num = Global.ClassSizeX * row + col;
+                /////////////////////////////////////////////设置单元格+写入文件
+                //cell.Value = Seat[num];
+            }
+        }
+
+        private void Aisle_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Platform_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void FrontDoor_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void BackDoor_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Window_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
