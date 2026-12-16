@@ -46,6 +46,7 @@
             ExportWorkList = new Button();
             ImportStudentOF = new OpenFileDialog();
             SeatOF = new OpenFileDialog();
+            SaveFile = new SaveFileDialog();
             ((System.ComponentModel.ISupportInitialize)Show).BeginInit();
             SuspendLayout();
             // 
@@ -192,6 +193,7 @@
             ExportSeat.TabIndex = 13;
             ExportSeat.Text = "另存为";
             ExportSeat.UseVisualStyleBackColor = true;
+            ExportSeat.Click += ExportSeat_Click;
             // 
             // Save
             // 
@@ -284,5 +286,6 @@
         private Button ExportWorkList;
         private OpenFileDialog ImportStudentOF;
         private OpenFileDialog SeatOF;
+        private SaveFileDialog SaveFile;
     }
 }

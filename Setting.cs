@@ -163,6 +163,8 @@ namespace ClassCOS
             {
                 col_.Width = 56;
             }
+            //清除选择
+            Template.ClearSelection();
         }
 
         private void Aisle_Click(object sender, EventArgs e)
@@ -199,6 +201,8 @@ namespace ClassCOS
             {
                 col_.Width = 56;
             }
+            //清除选择
+            Template.ClearSelection();
         }
 
         private void Platform_Click(object sender, EventArgs e)
@@ -235,6 +239,8 @@ namespace ClassCOS
             {
                 col_.Width = 56;
             }
+            //清除选择
+            Template.ClearSelection();
         }
 
         private void FrontDoor_Click(object sender, EventArgs e)
@@ -271,6 +277,8 @@ namespace ClassCOS
             {
                 col_.Width = 56;
             }
+            //清除选择
+            Template.ClearSelection();
         }
 
         private void BackDoor_Click(object sender, EventArgs e)
@@ -307,6 +315,8 @@ namespace ClassCOS
             {
                 col_.Width = 56;
             }
+            //清除选择
+            Template.ClearSelection();
         }
 
         private void Window_Click(object sender, EventArgs e)
@@ -343,6 +353,8 @@ namespace ClassCOS
             {
                 col_.Width = 56;
             }
+            //清除选择
+            Template.ClearSelection();
         }
     }
 }

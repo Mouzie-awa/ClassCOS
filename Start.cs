@@ -15,7 +15,8 @@ namespace ClassCOS
         private List<string> WaitStudentList = new List<string>();
         private List<string> MissStudentList = new List<string>();
         private List<string> Seat = new List<string>();
-        string NowStudentName = "NULL";
+        private string SeatPath;
+        private string NowStudentName = "NULL";
         public Start()
         {
             InitializeComponent();
@@ -188,6 +189,8 @@ namespace ClassCOS
                 Global.ReadData(AllStudentList, "Template.json");
                 InitializeFile();
             }
+            //清除选择
+            Show.ClearSelection();
         }
 
         private void Pass_Click(object sender, EventArgs e)
@@ -264,11 +267,13 @@ namespace ClassCOS
             {
                 col_.Width = 56;
             }
+            //清除选择
+            Show.ClearSelection();
         }
 
         private void MissReselection_Click(object sender, EventArgs e)
         {
-            if(MissStudent.SelectedIndex == -1 || MissStudent.SelectedItem.ToString() == "无过号")
+            if (MissStudent.SelectedIndex == -1 || MissStudent.SelectedItem.ToString() == "无过号")
             {
                 MessageBox.Show("未选择过号学生或无过号学生");
                 return;
@@ -318,6 +323,13 @@ namespace ClassCOS
             {
                 col_.Width = 56;
             }
+            //清除选择
+            Show.ClearSelection();
+        }
+
+        private void ExportSeat_Click(object sender, EventArgs e)
+        {
+            //var SaveSeat
         }
     }
 }
