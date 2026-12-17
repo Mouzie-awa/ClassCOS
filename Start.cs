@@ -4,6 +4,9 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Windows.Forms;
 
 namespace ClassCOS
@@ -15,7 +18,7 @@ namespace ClassCOS
         private List<string> WaitStudentList = new List<string>();
         private List<string> MissStudentList = new List<string>();
         private List<string> Seat = new List<string>();
-        private string SeatPath;
+        private string SeatPath = "";
         private string NowStudentName = "NULL";
         public Start()
         {
@@ -62,6 +65,76 @@ namespace ClassCOS
             NowStudent.Text = "无数据";
             MissStudent.Items.Clear();
             MissStudent.Items.Add("无数据");
+        }
+
+        private void InitializeShow()
+        {
+            //删除原有的行和列
+            Show.Rows.Clear();
+            Show.Columns.Clear();
+
+            //初始化滚木
+            for (int i = 0; i < Global.ClassSizeX; i++)
+            {
+                Show.Columns.Add(i.ToString(), (i + 1).ToString());
+            }
+            for (int i = 0; i < Global.ClassSizeY; i++)
+            {
+                Show.Rows.Add();
+                Show.Rows[i].Tag = (i + 1).ToString();
+                Show.Rows[i].HeaderCell.Value = (i + 1).ToString();
+            }
+
+            //绘制座位表
+            for (int i = 0; i < Global.ClassSizeY; i++)
+            {
+                for (int j = 0; j < Global.ClassSizeX; j++)
+                {
+                    int num = Global.ClassSizeX * i + j;
+                    DataGridViewCell cell = Show.Rows[i].Cells[j];
+                    switch (Seat[num])
+                    {
+                        case "Aisle":
+                            break;
+                        case "Seat":
+                            cell.Style.BackColor = Hex("#C6E0B4");
+                            cell.Value = "可选";
+                            break;
+                        case "Platform":
+                            cell.Style.BackColor = Hex("#BDD7EE");
+                            cell.Value = "讲台";
+                            break;
+                        case "FrontDoor":
+                            cell.Style.BackColor = Hex("#FCE4D6");
+                            cell.Value = "前门";
+                            break;
+                        case "BackDoor":
+                            cell.Style.BackColor = Hex("#FCE4D6");
+                            cell.Value = "后门";
+                            break;
+                        case "Window":
+                            cell.Style.BackColor = Hex("#D9E2F3");
+                            cell.Value = "窗户";
+                            break;
+                        default:
+                            cell.Style.BackColor = Hex("#FFE699");
+                            cell.Value = Seat[num];
+                            break;
+                    }
+                }
+            }
+            //静止用户按列重新排序
+            foreach (DataGridViewColumn col_ in Show.Columns)
+            {
+                col_.SortMode = DataGridViewColumnSortMode.NotSortable;
+            }
+            //设置行宽度
+            foreach (DataGridViewColumn col_ in Show.Columns)
+            {
+                col_.Width = 56;
+            }
+            //清除选择
+            Show.ClearSelection();
         }
 
         private void InitializeFile()
@@ -138,6 +211,111 @@ namespace ClassCOS
             Show.ClearSelection();
         }
 
+        private void ExportSeatWF(string Path)
+        {
+            var SaveSeat = new JsonObject();
+            SaveSeat["AllStudent"] = new JsonObject();
+            SaveSeat["WaitStudent"] = new JsonObject();
+            SaveSeat["NowStudent"] = NowStudentName;
+            SaveSeat["MissStudent"] = new JsonObject();
+            SaveSeat["Seat"] = new JsonObject();
+            if (AllStudentList.Count != 0)
+            {
+                for (int i = 0; i < AllStudentList.Count; i++)
+                {
+                    SaveSeat["AllStudent"][i.ToString()] = AllStudentList[i];
+                }
+            }
+            else
+            {
+                SaveSeat["AllStudent"]["0"] = "无数据";
+            }
+
+            if (WaitStudentList.Count != 0)
+            {
+                for (int i = 0; i < WaitStudentList.Count; i++)
+                {
+                    SaveSeat["WaitStudent"][i.ToString()] = WaitStudentList[i];
+                }
+            }
+            else
+            {
+                SaveSeat["WaitStudent"]["0"] = "无数据";
+            }
+
+            if (MissStudentList.Count != 0)
+            {
+                for (int i = 0; i < MissStudentList.Count; i++)
+                {
+                    SaveSeat["MissStudent"][i.ToString()] = MissStudentList[i];
+                }
+            }
+            else
+            {
+                SaveSeat["MissStudent"]["0"] = "无数据";
+            }
+
+            for (int i = 0; i < Seat.Count; i++)
+            {
+                SaveSeat["Seat"][i.ToString()] = Seat[i];
+            }
+            //将json数据写入文件
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            File.WriteAllText(Path, SaveSeat.ToJsonString(options));
+        }
+
+        private void ImportSeatRF(string Path)
+        {
+            //清除数据
+            AllStudentList.Clear();
+            WaitStudentList.Clear();
+            MissStudentList.Clear();
+            Seat.Clear();
+            string GetFile_S = File.ReadAllText(Path);//读取
+            JsonNode? GetFile_J = JsonNode.Parse(GetFile_S);//解析
+            //提取数据
+            for (int i = 0; i < Global.ClassSizeX * Global.ClassSizeY; i++)
+            {
+                Seat.Add(GetFile_J["Seat"][i.ToString()].GetValue<string>());
+            }
+            if (GetFile_J["AllStudent"]["0"].GetValue<string>() != "无数据")
+            {
+                for (int i = 0; i < GetFile_J["AllStudent"].AsObject().Count; i++)
+                {
+                    AllStudentList.Add(GetFile_J["AllStudent"][i.ToString()].GetValue<string>());
+                }
+            }
+            else AllStudentList = new List<string>();
+
+            if (GetFile_J["WaitStudent"]["0"].GetValue<string>() != "无数据")
+            {
+                for (int i = 0; i < GetFile_J["WaitStudent"].AsObject().Count; i++)
+                {
+                    WaitStudentList.Add(GetFile_J["WaitStudent"][i.ToString()].GetValue<string>());
+                }
+            }
+            else WaitStudentList = new List<string>();
+
+            if (GetFile_J["MissStudent"]["0"].GetValue<string>() != "无数据")
+            {
+                for (int i = 0; i < GetFile_J["MissStudent"].AsObject().Count; i++)
+                {
+                    MissStudentList.Add(GetFile_J["MissStudent"][i.ToString()].GetValue<string>());
+                }
+            }
+            else MissStudentList = new List<string>();
+
+            if (GetFile_J["NowStudent"].GetValue<string>() != "")
+            {
+                NowStudentName = GetFile_J["NowStudent"].GetValue<string>();
+            }
+            else NowStudentName = "NULL";
+        }
+
         private void Refresh_WaitStudent()
         {
             WaitStudent.Items.Clear();
@@ -186,7 +364,7 @@ namespace ClassCOS
                 MissStudent.Items.Clear();
                 MissStudent.Items.Add("无过号");
                 //清空座位
-                Global.ReadData(AllStudentList, "Template.json");
+                Global.ReadData(Seat, "Template.json");
                 InitializeFile();
             }
             //清除选择
@@ -329,7 +507,50 @@ namespace ClassCOS
 
         private void ExportSeat_Click(object sender, EventArgs e)
         {
-            //var SaveSeat
+            SaveFile.Title = "保存模板文件";
+            SaveFile.Filter = "JSON文件(*.json)|*.json";
+            SaveFile.DefaultExt = "json";               // 默认扩展名
+            SaveFile.AddExtension = true;               // 用户没写后缀自动补上
+            SaveFile.FileName = "座位.json";        // 默认文件名（只给名字即可）
+            SaveFile.InitialDirectory = Application.StartupPath;
+            SaveFile.OverwritePrompt = true;            // 已存在时弹“是否覆盖”确认
+            SaveFile.RestoreDirectory = true;
+            if (SaveFile.ShowDialog() == DialogResult.OK)
+            {
+                ExportSeatWF(SaveFile.FileName);
+                SeatPath = SaveFile.FileName;
+            }
+        }
+
+        private void ImportSeat_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("即将覆盖学生座位数据，是否继续？", "提示", MessageBoxButtons.OKCancel) == DialogResult.OK)
+            {
+                string awa = "滚木";
+            }
+            else return;
+
+            if (SeatOF.ShowDialog(this) == DialogResult.OK)
+            {
+                ImportSeatRF(SeatOF.FileName);
+                SeatPath = SeatOF.FileName;
+                InitializeShow();
+                Refresh_WaitStudent();
+                Refresh_MissStudent();
+                NowStudent.Text = NowStudentName;
+            }
+            //清除选择
+            Show.ClearSelection();
+        }
+
+        private void Save_Click(object sender, EventArgs e)
+        {
+            if (SeatPath == "")
+            {
+                ExportSeat.PerformClick();
+                return;
+            }
+            ExportSeatWF(SeatPath);
         }
     }
 }

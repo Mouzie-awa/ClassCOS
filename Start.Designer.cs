@@ -183,6 +183,7 @@
             ImportSeat.TabIndex = 12;
             ImportSeat.Text = "打开座位表";
             ImportSeat.UseVisualStyleBackColor = true;
+            ImportSeat.Click += ImportSeat_Click;
             // 
             // ExportSeat
             // 
@@ -204,6 +205,7 @@
             Save.TabIndex = 14;
             Save.Text = "保存";
             Save.UseVisualStyleBackColor = true;
+            Save.Click += Save_Click;
             // 
             // ExportSeatList
             // 
@@ -232,7 +234,8 @@
             // 
             // SeatOF
             // 
-            SeatOF.FileName = "openFileDialog1";
+            SeatOF.Filter = "JSON文件(*.json)|*.json";
+            SeatOF.Title = "请选择座位数据";
             // 
             // Start
             // 
