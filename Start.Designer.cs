@@ -216,6 +216,7 @@
             ExportSeatList.TabIndex = 15;
             ExportSeatList.Text = "导出为Excel";
             ExportSeatList.UseVisualStyleBackColor = true;
+            ExportSeatList.Click += ExportSeatList_Click;
             // 
             // ExportWorkList
             // 
