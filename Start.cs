@@ -556,45 +556,8 @@ namespace ClassCOS
 
         private void ExportSeatList_Click(object sender, EventArgs e)
         {
-            // 1. 弹出保存文件对话框
-            using (SaveFileDialog sfd = new SaveFileDialog())
-            {
-                sfd.Title = "导出为 Excel";
-                sfd.Filter = "Excel 文件(*.xlsx)|*.xlsx";
-                sfd.FileName = "座位表.xlsx";
-                if (sfd.ShowDialog() != DialogResult.OK) return;
-
-                // 2. 创建 Excel 工作簿和工作表
-                using (XLWorkbook workbook = new XLWorkbook())
-                {
-                    IXLWorksheet worksheet = workbook.Worksheets.Add("座位表");
-
-                    // 3. 只写入数据行（不再写表头，从 Excel 第 1 行开始写）
-                    int excelRow = 1;
-                    for (int row = 0; row < Show.Rows.Count; row++)
-                    {
-                        if (Show.Rows[row].IsNewRow) continue; // 跳过底部空白新增行
-
-                        for (int col = 0; col < Show.Columns.Count; col++)
-                        {
-                            worksheet.Cell(excelRow, col + 1).Value =
-                                Show.Rows[row].Cells[col].Value?.ToString() ?? "";
-                        }
-                        excelRow++;
-                    }
-
-                    // 4. 给实际写出的数据区域加边框
-                    if (excelRow > 1)
-                    {
-                        IXLRange dataRange = worksheet.Range(1, 1, excelRow - 1, Show.Columns.Count);
-                        dataRange.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
-                        dataRange.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
-                    }
-
-                    // 5. 保存文件
-                    workbook.SaveAs(sfd.FileName);
-                }
-            }
+            ExportSeatExcel ExportExcelForm = new ExportSeatExcel(Seat);
+            ExportExcelForm.ShowDialog();
         }
     }
 }
