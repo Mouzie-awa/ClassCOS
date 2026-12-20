@@ -40,9 +40,9 @@
             // 
             // Confirm
             // 
-            Confirm.Location = new Point(397, 111);
+            Confirm.Location = new Point(397, 98);
             Confirm.Name = "Confirm";
-            Confirm.Size = new Size(75, 23);
+            Confirm.Size = new Size(75, 26);
             Confirm.TabIndex = 0;
             Confirm.Text = "确定";
             Confirm.UseVisualStyleBackColor = true;
@@ -50,9 +50,9 @@
             // 
             // Cancel
             // 
-            Cancel.Location = new Point(12, 111);
+            Cancel.Location = new Point(12, 95);
             Cancel.Name = "Cancel";
-            Cancel.Size = new Size(75, 23);
+            Cancel.Size = new Size(75, 26);
             Cancel.TabIndex = 1;
             Cancel.Text = "取消";
             Cancel.UseVisualStyleBackColor = true;
@@ -60,7 +60,7 @@
             // 
             // ClassSizeX
             // 
-            ClassSizeX.Location = new Point(361, 28);
+            ClassSizeX.Location = new Point(361, 32);
             ClassSizeX.Maximum = new decimal(new int[] { 99, 0, 0, 0 });
             ClassSizeX.Name = "ClassSizeX";
             ClassSizeX.Size = new Size(111, 23);
@@ -68,7 +68,7 @@
             // 
             // ClassSizeY
             // 
-            ClassSizeY.Location = new Point(361, 57);
+            ClassSizeY.Location = new Point(361, 65);
             ClassSizeY.Maximum = new decimal(new int[] { 99, 0, 0, 0 });
             ClassSizeY.Name = "ClassSizeY";
             ClassSizeY.Size = new Size(111, 23);
@@ -78,9 +78,9 @@
             // 
             Text1.AutoSize = true;
             Text1.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            Text1.Location = new Point(12, 28);
+            Text1.Location = new Point(12, 32);
             Text1.Name = "Text1";
-            Text1.Size = new Size(345, 20);
+            Text1.Size = new Size(346, 21);
             Text1.TabIndex = 4;
             Text1.Text = "请输入教室的列数（包括过道、讲台等标识物）";
             // 
@@ -88,17 +88,17 @@
             // 
             Text2.AutoSize = true;
             Text2.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            Text2.Location = new Point(12, 57);
+            Text2.Location = new Point(12, 65);
             Text2.Name = "Text2";
-            Text2.Size = new Size(345, 20);
+            Text2.Size = new Size(346, 21);
             Text2.TabIndex = 5;
             Text2.Text = "请输入教室的行数（包括过道、讲台等标识物）";
             // 
             // SetClassSize
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(484, 146);
+            ClientSize = new Size(484, 138);
             ControlBox = false;
             Controls.Add(Text2);
             Controls.Add(Text1);

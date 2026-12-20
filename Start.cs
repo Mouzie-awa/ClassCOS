@@ -559,5 +559,10 @@ namespace ClassCOS
             ExportSeatExcel ExportExcelForm = new ExportSeatExcel(Seat);
             ExportExcelForm.ShowDialog();
         }
+
+        private void ExportWorkList_Click(object sender, EventArgs e)
+        {
+            ExportMathWorkList.StartExport(Seat);
+        }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Spreadsheet;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,18 +12,18 @@ namespace ClassCOS
 {
     public partial class ExportSeatExcel : Form
     {
-        public static Color Hex(string hex) => ColorTranslator.FromHtml(hex);
+        public static System.Drawing.Color Hex(string hex) => ColorTranslator.FromHtml(hex);
         private List<string> Seat = new List<string>();
 
         public ExportSeatExcel(List<string> SeatData)
         {
             InitializeComponent();
             Seat = SeatData;
-            InitializeShow();
         }
 
         private void ExportSeatExcel_Load(object sender, EventArgs e)
         {
+            InitializeShow();
             // 选中颜色和普通颜色设成一样，选不选看起来没区别
             Show.DefaultCellStyle.SelectionBackColor = Show.DefaultCellStyle.BackColor;
             Show.DefaultCellStyle.SelectionForeColor = Show.DefaultCellStyle.ForeColor;
@@ -44,7 +45,7 @@ namespace ClassCOS
             // 隐藏行表头
             Show.RowHeadersVisible = false;
         }
-
+        
         private void InitializeShow()
         {
             //删除原有的行和列
@@ -116,52 +117,59 @@ namespace ClassCOS
 
         private void Export_Click(object sender, EventArgs e)
         {
-            //// 1. 弹出保存文件对话框
-            //using (SaveFileDialog sfd = new SaveFileDialog())
-            //{
-            //    sfd.Title = "导出为 Excel";
-            //    sfd.Filter = "Excel 文件(*.xlsx)|*.xlsx";
-            //    sfd.FileName = "座位表.xlsx";
-            //    if (sfd.ShowDialog() != DialogResult.OK) return;
-
-            //    // 2. 创建 Excel 工作簿和工作表
-            //    using (XLWorkbook workbook = new XLWorkbook())
-            //    {
-            //        IXLWorksheet worksheet = workbook.Worksheets.Add("座位表");
-
-
-
-            //        // 3. 只写入数据行（不再写表头，从 Excel 第 1 行开始写）
-            //        int excelRow = 1;
-            //        for (int row = 0; row < Show.Rows.Count; row++)
-            //        {
-            //            //if (Show.Rows[row].IsNewRow) continue; // 跳过底部空白新增行
-
-            //            for (int col = 0; col < Show.Columns.Count; col++)
-            //            {
-            //                worksheet.Cell(excelRow, col + 1).Value =
-            //                    Show.Rows[row].Cells[col].Value?.ToString() ?? "";
-            //            }
-            //            excelRow++;
-            //        }
-
-            //        // 4. 给实际写出的数据区域加边框
-            //        if (excelRow > 1)
-            //        {
-            //            IXLRange dataRange = worksheet.Range(1, 1, excelRow - 1, Show.Columns.Count);
-            //            dataRange.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
-            //            dataRange.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
-            //        }
-
-            //        // 5. 保存文件
-            //        workbook.SaveAs(sfd.FileName);
-            //    }
-
-            //}
-
             if (ExportExcel.ShowDialog() != DialogResult.OK) return;
 
             XLWorkbook Excel = new XLWorkbook();
+
+            IXLWorksheet SeatSheet = Excel.Worksheets.Add("座位表");
+
+            for(int y=0;y<Global.ClassSizeY;y++)
+            {
+                for(int x=0;x<Global.ClassSizeX;x++)
+                {
+                    var cell = SeatSheet.Cell(y + 1, x + 1);
+
+                    int num = Global.ClassSizeX * y + x;
+                    switch (Seat[num])
+                    {
+                        case "Aisle":
+                            break;
+                        case "Seat":
+                            cell.Value = "空座位";
+                            break;
+                        case "Platform":
+                            cell.Style.Fill.BackgroundColor = XLColor.FromHtml("#BDD7EE");
+                            cell.Value = "讲台";
+                            break;
+                        case "FrontDoor":
+                            cell.Style.Fill.BackgroundColor = XLColor.FromHtml("#FCE4D6");
+                            cell.Value = "前门";
+                            break;
+                        case "BackDoor":
+                            cell.Style.Fill.BackgroundColor = XLColor.FromHtml("#FCE4D6");
+                            cell.Value = "后门";
+                            break;
+                        case "Window":
+                            cell.Style.Fill.BackgroundColor = XLColor.FromHtml("#D9E2F3");
+                            cell.Value = "窗户";
+                            break;
+                        default:
+                            cell.Style.Fill.BackgroundColor = XLColor.FromHtml("#FFE699");
+                            cell.Value = Seat[num];
+                            break;
+                    }
+                }
+            }
+            //边框
+            var dataRange = SeatSheet.Range(1, 1, Global.ClassSizeY, Global.ClassSizeX);
+            dataRange.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
+            dataRange.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
+
+            //保存
+            Excel.SaveAs(ExportExcel.FileName);
+
+            //退出
+            this.Close();
         }
 
         private void MirroringX_Click(object sender, EventArgs e)
