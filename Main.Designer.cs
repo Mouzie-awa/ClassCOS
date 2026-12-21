@@ -53,6 +53,7 @@
             Show.TabIndex = 1;
             Show.Text = "展示新座位表";
             Show.UseVisualStyleBackColor = true;
+            Show.Click += Show_Click;
             // 
             // Setting
             // 

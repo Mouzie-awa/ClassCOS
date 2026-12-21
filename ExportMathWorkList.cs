@@ -11,9 +11,7 @@ namespace ClassCOS
 
         public static void StartExport(List<string> SeatData)
         {
-            MessageBox.Show("这个功能有点小问题，先不做了，有空再改吧", "提示", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            return;
-
+            List<string> WorkListGroup = new List<string> (0);
             string[] State = { "Aisle", "Seat", "Platform", "FrontDoor", "BackDoor", "Window" };
 
             ExportWorkList.FileName = "作业表.xlsx";
@@ -26,44 +24,22 @@ namespace ClassCOS
 
             IXLWorksheet SeatSheet = Excel.Worksheets.Add("作业表");
 
-            //X轴翻转
+            for(int x = Global.ClassSizeX - 1; x >=0 ; x--)
             {
-                string[,] Seat = new string[Global.ClassSizeX, Global.ClassSizeY];
-                string[,] SeatM = new string[Global.ClassSizeX, Global.ClassSizeY];
-                for (int y = 0; y < Global.ClassSizeY; y++)
+                for(int y = 0; y < Global.ClassSizeY; y++)
                 {
-                    for (int x = 0; x < Global.ClassSizeX; x++)
+                    if (!State.Contains(SeatData[Global.ClassSizeX * y + x]))
                     {
-                        Seat[x, y] = SeatData[y * Global.ClassSizeX + x];
-                    }
-                }
-
-                for (int x = Global.ClassSizeX - 1, xb = 0; x >= 0; x--, xb++)
-                    for (int y = 0; y < Global.ClassSizeY; y++)
-                        SeatM[xb, y] = Seat[x, y];
-
-                for (int y = 0; y < Global.ClassSizeY; y++)
-                {
-                    for (int x = 0; x < Global.ClassSizeX; x++)
-                    {
-                        SeatData[y * Global.ClassSizeX + x] = SeatM[x, y];
+                        WorkListGroup.Add(SeatData[Global.ClassSizeX * y + x]);
                     }
                 }
             }
-            int num = 0;
 
-            for(int i = 0; i < SeatData.Count; i++)
-            {
-                if (!State.Contains(SeatData[i]))
-                {
-                    var cell = SeatSheet.Cell(num + 1, 1);
-                    cell.Value = SeatData[i];
-                    num++;
-                }
-            }
+            for (int i = 0; i < WorkListGroup.Count; i++)
+                SeatSheet.Cell(i + 1, 1).Value = WorkListGroup[i];
 
             //边框
-            var dataRange = SeatSheet.Range(1, 1, num, 6);
+            var dataRange = SeatSheet.Range(1, 1, WorkListGroup.Count, 6);
             dataRange.Style.Border.OutsideBorder = XLBorderStyleValues.Thin;
             dataRange.Style.Border.InsideBorder = XLBorderStyleValues.Thin;
 

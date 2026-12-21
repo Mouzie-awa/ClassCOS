@@ -18,5 +18,10 @@ namespace ClassCOS
             Setting ShowSetting = new Setting();
             ShowSetting.ShowDialog();
         }
+
+        private void Show_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
