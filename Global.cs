@@ -11,6 +11,7 @@ namespace ClassCOS
     {
         public static int ClassSizeX = 0;
         public static int ClassSizeY = 0;
+        public static bool ShowSeatIsOpen = false;
 
         public static void WriteData(List <string>In,string FileName)
         {
@@ -49,7 +50,8 @@ namespace ClassCOS
         public static void ReadData(List <string>In,string FileName)
         {
             //清除List
-            In.Clear();
+            if (!(In == null || In.Count == 0))
+                In.Clear();
             //设置绝对路径
             string dir = Path.Combine(Application.StartupPath, "config");
             //设置文件路径

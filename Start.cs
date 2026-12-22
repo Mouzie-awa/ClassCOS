@@ -58,6 +58,7 @@ namespace ClassCOS
 
         private void Start_Load(object sender, EventArgs e)
         {
+            OnlyTimer.Start();
             InitializeFile();
             Show.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             Show.RowHeadersWidth = 30;
@@ -563,6 +564,75 @@ namespace ClassCOS
         private void ExportWorkList_Click(object sender, EventArgs e)
         {
             ExportMathWorkList.StartExport(Seat);
+        }
+
+        private void OnlyTimer_Tick(object sender, EventArgs e)
+        {
+            WriteData(Seat);
+        }
+
+        public static void WriteData(List<string> In)
+        {
+            //定义json变量
+            var json = new JsonObject();
+            //存入单元格数据
+            {
+                int num = 0;
+                for (int i = 0; i < Global.ClassSizeX; i++)
+                {
+                    for (int j = 0; j < Global.ClassSizeY; j++)
+                    {
+                        //初始化单元名
+                        json[num.ToString()] = In[num];
+                        num++;
+                    }
+                }
+            }
+            //设置绝对路径
+            string dir = Path.Combine(Application.StartupPath, "config");
+            //设置文件路径
+            string path = Path.Combine(dir, "Temp.json");
+            //创建config文件夹
+            if (!Directory.Exists(dir))
+            {
+                Directory.CreateDirectory(dir);
+            }
+            //将json数据写入文件
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            File.WriteAllText(path, json.ToJsonString(options));
+        }
+
+        private void Start_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            var result = MessageBox.Show(
+            "还未保存，是否保存文件？",
+            "提示",
+            MessageBoxButtons.YesNoCancel,
+             MessageBoxIcon.Warning);
+
+            if (result == DialogResult.Yes)
+            {
+                if (SeatPath == "")
+                {
+                    ExportSeat.PerformClick();
+                }
+                else ExportSeatWF(SeatPath);
+            }
+            else if (result == DialogResult.No)
+            {
+            }
+            else
+            {
+                e.Cancel = true;
+                return;
+            }
+
+
+
         }
     }
 }

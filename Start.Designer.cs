@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             Show = new DataGridView();
             WaitStudent = new ListBox();
             Text1 = new Label();
@@ -47,6 +48,7 @@
             ImportStudentOF = new OpenFileDialog();
             SeatOF = new OpenFileDialog();
             SaveFile = new SaveFileDialog();
+            OnlyTimer = new System.Windows.Forms.Timer(components);
             ((System.ComponentModel.ISupportInitialize)Show).BeginInit();
             SuspendLayout();
             // 
@@ -57,7 +59,7 @@
             Show.AllowUserToResizeColumns = false;
             Show.AllowUserToResizeRows = false;
             Show.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            Show.Location = new Point(12, 14);
+            Show.Location = new Point(12, 12);
             Show.MultiSelect = false;
             Show.Name = "Show";
             Show.ReadOnly = true;
@@ -65,7 +67,7 @@
             Show.ShowCellToolTips = false;
             Show.ShowEditingIcon = false;
             Show.ShowRowErrors = false;
-            Show.Size = new Size(750, 526);
+            Show.Size = new Size(750, 464);
             Show.TabIndex = 1;
             Show.RowPostPaint += Template_RowPostPaint;
             // 
@@ -74,19 +76,19 @@
             WaitStudent.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 134);
             WaitStudent.FormattingEnabled = true;
             WaitStudent.Items.AddRange(new object[] { "待初始化" });
-            WaitStudent.Location = new Point(768, 111);
+            WaitStudent.Location = new Point(768, 98);
             WaitStudent.Name = "WaitStudent";
             WaitStudent.SelectionMode = SelectionMode.None;
-            WaitStudent.Size = new Size(74, 151);
+            WaitStudent.Size = new Size(74, 124);
             WaitStudent.TabIndex = 2;
             // 
             // Text1
             // 
             Text1.AutoSize = true;
             Text1.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            Text1.Location = new Point(766, 85);
+            Text1.Location = new Point(766, 75);
             Text1.Name = "Text1";
-            Text1.Size = new Size(90, 21);
+            Text1.Size = new Size(89, 20);
             Text1.TabIndex = 3;
             Text1.Text = "待选坐学生";
             // 
@@ -94,9 +96,9 @@
             // 
             Text2.AutoSize = true;
             Text2.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            Text2.Location = new Point(768, 29);
+            Text2.Location = new Point(768, 26);
             Text2.Name = "Text2";
-            Text2.Size = new Size(92, 17);
+            Text2.Size = new Size(91, 15);
             Text2.TabIndex = 4;
             Text2.Text = "当前选选座学生";
             // 
@@ -105,9 +107,9 @@
             NowStudent.AutoSize = true;
             NowStudent.Font = new Font("Microsoft YaHei UI", 15F, FontStyle.Regular, GraphicsUnit.Point, 134);
             NowStudent.ForeColor = Color.FromArgb(255, 128, 0);
-            NowStudent.Location = new Point(768, 52);
+            NowStudent.Location = new Point(768, 46);
             NowStudent.Name = "NowStudent";
-            NowStudent.Size = new Size(92, 27);
+            NowStudent.Size = new Size(92, 25);
             NowStudent.TabIndex = 5;
             NowStudent.Text = "待初始化";
             // 
@@ -115,9 +117,9 @@
             // 
             Text3.AutoSize = true;
             Text3.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            Text3.Location = new Point(1047, 91);
+            Text3.Location = new Point(1047, 80);
             Text3.Name = "Text3";
-            Text3.Size = new Size(74, 21);
+            Text3.Size = new Size(73, 20);
             Text3.TabIndex = 7;
             Text3.Text = "过号学生";
             // 
@@ -126,17 +128,17 @@
             MissStudent.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 134);
             MissStudent.FormattingEnabled = true;
             MissStudent.Items.AddRange(new object[] { "待初始化" });
-            MissStudent.Location = new Point(1049, 117);
+            MissStudent.Location = new Point(1049, 103);
             MissStudent.Name = "MissStudent";
-            MissStudent.Size = new Size(74, 151);
+            MissStudent.Size = new Size(74, 124);
             MissStudent.TabIndex = 6;
             // 
             // Choose
             // 
             Choose.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            Choose.Location = new Point(872, 56);
+            Choose.Location = new Point(872, 49);
             Choose.Name = "Choose";
-            Choose.Size = new Size(153, 36);
+            Choose.Size = new Size(153, 32);
             Choose.TabIndex = 8;
             Choose.Text = "确认选座";
             Choose.UseVisualStyleBackColor = true;
@@ -145,9 +147,9 @@
             // Pass
             // 
             Pass.Font = new Font("Microsoft YaHei UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            Pass.Location = new Point(872, 99);
+            Pass.Location = new Point(872, 87);
             Pass.Name = "Pass";
-            Pass.Size = new Size(153, 36);
+            Pass.Size = new Size(153, 32);
             Pass.TabIndex = 9;
             Pass.Text = "跳过学生";
             Pass.UseVisualStyleBackColor = true;
@@ -155,9 +157,9 @@
             // 
             // MissReselection
             // 
-            MissReselection.Location = new Point(1049, 287);
+            MissReselection.Location = new Point(1049, 253);
             MissReselection.Name = "MissReselection";
-            MissReselection.Size = new Size(75, 26);
+            MissReselection.Size = new Size(75, 23);
             MissReselection.TabIndex = 10;
             MissReselection.Text = "过号重选";
             MissReselection.UseVisualStyleBackColor = true;
@@ -166,9 +168,9 @@
             // ImportStudent
             // 
             ImportStudent.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            ImportStudent.Location = new Point(763, 481);
+            ImportStudent.Location = new Point(763, 424);
             ImportStudent.Name = "ImportStudent";
-            ImportStudent.Size = new Size(92, 26);
+            ImportStudent.Size = new Size(92, 23);
             ImportStudent.TabIndex = 11;
             ImportStudent.Text = "导入学生列表";
             ImportStudent.UseVisualStyleBackColor = true;
@@ -177,9 +179,9 @@
             // ImportSeat
             // 
             ImportSeat.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            ImportSeat.Location = new Point(856, 481);
+            ImportSeat.Location = new Point(856, 424);
             ImportSeat.Name = "ImportSeat";
-            ImportSeat.Size = new Size(92, 26);
+            ImportSeat.Size = new Size(92, 23);
             ImportSeat.TabIndex = 12;
             ImportSeat.Text = "打开座位表";
             ImportSeat.UseVisualStyleBackColor = true;
@@ -188,9 +190,9 @@
             // ExportSeat
             // 
             ExportSeat.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            ExportSeat.Location = new Point(949, 481);
+            ExportSeat.Location = new Point(949, 424);
             ExportSeat.Name = "ExportSeat";
-            ExportSeat.Size = new Size(92, 26);
+            ExportSeat.Size = new Size(92, 23);
             ExportSeat.TabIndex = 13;
             ExportSeat.Text = "另存为";
             ExportSeat.UseVisualStyleBackColor = true;
@@ -199,9 +201,9 @@
             // Save
             // 
             Save.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            Save.Location = new Point(1042, 481);
+            Save.Location = new Point(1042, 424);
             Save.Name = "Save";
-            Save.Size = new Size(92, 26);
+            Save.Size = new Size(92, 23);
             Save.TabIndex = 14;
             Save.Text = "保存";
             Save.UseVisualStyleBackColor = true;
@@ -210,9 +212,9 @@
             // ExportSeatList
             // 
             ExportSeatList.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            ExportSeatList.Location = new Point(763, 513);
+            ExportSeatList.Location = new Point(763, 453);
             ExportSeatList.Name = "ExportSeatList";
-            ExportSeatList.Size = new Size(92, 26);
+            ExportSeatList.Size = new Size(92, 23);
             ExportSeatList.TabIndex = 15;
             ExportSeatList.Text = "导出为Excel";
             ExportSeatList.UseVisualStyleBackColor = true;
@@ -221,9 +223,9 @@
             // ExportWorkList
             // 
             ExportWorkList.Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 134);
-            ExportWorkList.Location = new Point(856, 513);
+            ExportWorkList.Location = new Point(856, 453);
             ExportWorkList.Name = "ExportWorkList";
-            ExportWorkList.Size = new Size(92, 26);
+            ExportWorkList.Size = new Size(92, 23);
             ExportWorkList.TabIndex = 16;
             ExportWorkList.Text = "导出作业表";
             ExportWorkList.UseVisualStyleBackColor = true;
@@ -239,11 +241,16 @@
             SeatOF.Filter = "JSON文件(*.json)|*.json";
             SeatOF.Title = "请选择座位数据";
             // 
+            // OnlyTimer
+            // 
+            OnlyTimer.Interval = 2000;
+            OnlyTimer.Tick += OnlyTimer_Tick;
+            // 
             // Start
             // 
-            AutoScaleDimensions = new SizeF(7F, 17F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1135, 553);
+            ClientSize = new Size(1135, 488);
             Controls.Add(ExportWorkList);
             Controls.Add(ExportSeatList);
             Controls.Add(Save);
@@ -265,6 +272,7 @@
             Name = "Start";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "调换座位";
+            FormClosing += Start_FormClosing;
             Load += Start_Load;
             ((System.ComponentModel.ISupportInitialize)Show).EndInit();
             ResumeLayout(false);
@@ -292,5 +300,6 @@
         private OpenFileDialog ImportStudentOF;
         private OpenFileDialog SeatOF;
         private SaveFileDialog SaveFile;
+        private System.Windows.Forms.Timer OnlyTimer;
     }
 }

@@ -24,6 +24,7 @@ namespace ClassCOS
             string dir = Path.Combine(Application.StartupPath, "config");
             string TemplatePath = Path.Combine(dir, "Template.json");
             string SettingPath = Path.Combine(dir, "Setting.json");
+            string TempPath = Path.Combine(dir, "Temp.json");
 
             //初始化文件夹
             if (!Directory.Exists(dir))
@@ -56,6 +57,9 @@ namespace ClassCOS
                 //存入数据
                 Global.WriteData(seatList, "Template.json");
             }
+            //删除临时文件
+            if (File.Exists(TempPath)) File.Delete(TempPath);
+
         }
     }
 }

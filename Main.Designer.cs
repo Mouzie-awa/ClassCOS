@@ -28,9 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             Start = new Button();
             Show = new Button();
             Setting = new Button();
+            Click = new Label();
+            OTimer = new System.Windows.Forms.Timer(components);
             SuspendLayout();
             // 
             // Start
@@ -66,11 +69,27 @@
             Setting.UseVisualStyleBackColor = true;
             Setting.Click += Setting_Click;
             // 
+            // Click
+            // 
+            Click.AutoSize = true;
+            Click.Location = new Point(57, 200);
+            Click.Name = "Click";
+            Click.Size = new Size(175, 15);
+            Click.TabIndex = 3;
+            Click.Text = "点击此处关闭已打开的展示窗口";
+            Click.Visible = false;
+            Click.Click += Ch_Click;
+            // 
+            // OTimer
+            // 
+            OTimer.Tick += OTimer_Tick;
+            // 
             // Main
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(284, 436);
+            Controls.Add(Click);
             Controls.Add(Setting);
             Controls.Add(Show);
             Controls.Add(Start);
@@ -79,7 +98,9 @@
             Name = "Main";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "班级换座位辅助软件";
+            Load += Main_Load;
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -87,5 +108,7 @@
         private Button Start;
         private Button Show;
         private Button Setting;
+        private Label Click;
+        private System.Windows.Forms.Timer OTimer;
     }
 }
